@@ -36,3 +36,35 @@
 	- `true` : 로그인 성공
 	- `false` : 로그인 실패
 	- Promise 형태로 전달한다.
+
+### 대관현황 조회 API
+
+> 인터페이스에서 `buildingName` 이랑 `room` 부분은 추후에
+> 해당 건물에 대한 id 기반으로 사용하기로 했음!
+> 현재는 간단하게 연동하기 위해서 이렇게 사용중
+
+- 인터페이스
+	- `buildingName` : 대관하고자 하는 건물의 이름
+	ex. `Engineering_1, Engineering_2`
+	- `room` : 강의실 이름 
+	ex. `A320, A546, D403, D404`
+```typescript
+	function getReservations(building: BuildingName, room: string): Promise<GroupedReservation[]>
+```
+
+- Return
+대관 현황을 날짜별로 배열 단위로 묶어서 반환
+```typescript
+type GroupedReservation = {
+	date: 'yyyy-MM-dd';
+	reservations: {
+		id: string;
+		title: string; // 제목
+		start: string; // 시작시간 "HH:mm"
+		end: string; // 끝나는 시간 "HH:mm"
+		date: 'yyyy-MM-dd';
+		url: string; // 대관정보 url
+		allDay: boolean; // 종일대관
+	}[]
+}[]
+```
