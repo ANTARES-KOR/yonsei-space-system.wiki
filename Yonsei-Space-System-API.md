@@ -18,8 +18,8 @@
 ```
 
 > ✂️ 유의해야 할 점
-> typescript를 사용하면서 바로 `window.YonseiSpaceSystem.login()` 을 호출하려면 typescript에서 에러를 낸다.
-> 왜냐하면 window 객체에 `YonseiSpaceSystem` 이 등록되어 있다는 것을 타입스크립트가 모르기 때문!
+> typescript를 사용하면서 바로 `window.YonseiSpaceSystem.login()` 을 호출하려면 typescript에서 에러를 낸다.    
+> 왜냐하면 window 객체에 `YonseiSpaceSystem` 이 등록되어 있다는 것을 타입스크립트가 모르기 때문!    
 > 따라서 관련 인터페이스를 직접 등록해 줘야 한다. [관련 링크](https://bobbyhadz.com/blog/typescript-extend-window)
 
 ---
@@ -39,17 +39,14 @@
 
 ### 대관현황 조회 API
 
-> 인터페이스에서 `buildingName` 이랑 `room` 부분은 추후에
-> 해당 건물에 대한 id 기반으로 사용하기로 했음!
-> 현재는 간단하게 연동하기 위해서 이렇게 사용중
-
 - 인터페이스
-	- `buildingName` : 대관하고자 하는 건물의 이름
-	ex. `Engineering_1, Engineering_2`
-	- `room` : 강의실 이름 
-	ex. `A320, A546, D403, D404`
+	- `building_uid` : 대관하고자 하는 건물의 번호
+	ex. `122`, `112`
+	- `room_uid` : 강의실 번호 
+	ex. `14151, 14152, 14158`
+	
 ```typescript
-	function getReservations(building: BuildingName, room: string): Promise<GroupedReservation[]>
+	function getReservations(building_uid: number, room_uid: number): Promise<GroupedReservation[]>
 ```
 
 - Return
